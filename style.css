@@ -1,0 +1,433 @@
+:root {
+    --cor-fundo-pagina: #fdf6f5;
+    --cor-folha: #fff0ee; /* Tom rosado suave inspirado na imagem */
+    --cor-primaria: #13313d; /* Azul petróleo escuro das letras */
+    --cor-destaque: #e89b6b; /* Tom pôr do sol */
+    --cor-borda: #e6cbc7;
+    --cor-perigo: #c0392b;
+    --cor-editar: #2b7a78;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--cor-fundo-pagina);
+    color: var(--cor-primaria);
+    line-height: 1.5;
+}
+
+header {
+    background: linear-gradient(135deg, #fce4e1 0%, #fdebd8 100%);
+    border-bottom: 3px solid var(--cor-destaque);
+    padding: 1.2rem 1rem;
+    text-align: center;
+}
+
+.header-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.header-img {
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.header-titles {
+    flex: 1;
+}
+
+.subtitulo-topo {
+    font-style: italic;
+    font-size: 1.1rem;
+    display: block;
+    margin-bottom: -5px;
+}
+
+header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 2.3rem;
+    letter-spacing: 2px;
+    color: var(--cor-primaria);
+}
+
+header p {
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+    border: 1px solid var(--cor-borda);
+}
+
+.folha-agenda {
+    background-color: var(--cor-folha);
+}
+
+.unidade-box {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.unidade-box select {
+    max-width: 350px;
+    font-weight: bold;
+}
+
+/* Grade de 2 colunas */
+.grid-principal {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.form-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--cor-borda);
+    padding-bottom: 0.5rem;
+}
+
+h2 {
+    font-family: Georgia, serif;
+    color: var(--cor-primaria);
+    font-size: 1.35rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+    flex: 1;
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    padding: 0.6rem;
+    border: none;
+    border-bottom: 2px solid #b8a3a0;
+    background-color: rgba(255, 255, 255, 0.75);
+    border-radius: 4px 4px 0 0;
+    font-size: 0.95rem;
+    color: var(--cor-primaria);
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-bottom-color: var(--cor-destaque);
+    background-color: #ffffff;
+}
+
+/* Bloco 4º Domingo - Tema das Moças */
+.tema-mocas-box {
+    background-color: #fff9eb;
+    border: 1px solid #f0c36d;
+    border-left: 5px solid var(--cor-destaque);
+    padding: 1rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+}
+
+.tema-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.tema-header label {
+    margin-bottom: 0;
+    cursor: pointer;
+    color: #9c5a14;
+}
+
+.texto-tema {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: #4a3b2c;
+    line-height: 1.45;
+}
+
+/* Painel Aniversariantes */
+.painel-aniversariantes {
+    background-color: #fffaf5;
+    border-top: 4px solid var(--cor-destaque);
+}
+
+.info-expiracao {
+    font-size: 0.8rem;
+    color: #777;
+    margin-bottom: 1rem;
+}
+
+.aniv-display {
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: #fff0ee;
+    border-radius: 8px;
+    border: 1px dashed var(--cor-destaque);
+}
+
+.aniv-display h3 {
+    color: var(--cor-primaria);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    font-size: 1.05rem;
+}
+
+.aniv-display pre {
+    white-space: pre-wrap;
+    font-family: inherit;
+    font-size: 0.95rem;
+    margin-bottom: 0.8rem;
+}
+
+.aniv-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--cor-borda);
+    padding-top: 0.5rem;
+}
+
+/* Botões */
+.btn-salvar {
+    background-color: var(--cor-primaria);
+    color: white;
+    border: none;
+    padding: 0.85rem;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    transition: opacity 0.2s;
+}
+
+.btn-salvar:hover {
+    opacity: 0.9;
+}
+
+.btn-salvar-secundario {
+    background-color: var(--cor-destaque);
+    color: white;
+    border: none;
+    padding: 0.7rem;
+    font-size: 0.95rem;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.btn-cancelar {
+    background-color: #888;
+    color: white;
+    border: none;
+    padding: 0.35rem 0.7rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+/* Lista de Agendas Salvas */
+.lista-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.aviso-auto {
+    font-size: 0.8rem;
+    background-color: var(--cor-folha);
+    padding: 0.3rem 0.7rem;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.agenda-item {
+    border: 1px solid var(--cor-borda);
+    border-left: 5px solid var(--cor-destaque);
+    border-radius: 8px;
+    padding: 1.2rem;
+    margin-bottom: 1rem;
+    background-color: var(--cor-folha);
+}
+
+.agenda-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+    border-bottom: 1px solid var(--cor-borda);
+    padding-bottom: 0.5rem;
+}
+
+.agenda-data {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.dias-restantes {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.agenda-detalhes p {
+    margin-bottom: 0.45rem;
+    font-size: 0.95rem;
+}
+
+.badge-tema {
+    display: inline-block;
+    background-color: #f0c36d;
+    color: #4a3b2c;
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    margin: 0.4rem 0;
+}
+
+.acoes-card {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 0.8rem;
+}
+
+.btn-editar {
+    background-color: var(--cor-editar);
+    color: white;
+    border: none;
+    padding: 0.4rem 0.9rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.btn-excluir, .btn-excluir-pequeno {
+    background-color: transparent;
+    color: var(--cor-perigo);
+    border: 1px solid var(--cor-perigo);
+    padding: 0.4rem 0.9rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.btn-excluir-pequeno {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+}
+
+.btn-excluir:hover, .btn-excluir-pequeno:hover {
+    background-color: var(--cor-perigo);
+    color: white;
+}
+
+.vazio-msg {
+    text-align: center;
+    color: #777;
+    padding: 1.5rem 0;
+}
+
+footer {
+    background: linear-gradient(135deg, #fce4e1 0%, #fdebd8 100%);
+    border-top: 3px solid var(--cor-destaque);
+    padding: 1.5rem 1rem;
+    text-align: center;
+    margin-top: 2.5rem;
+    color: var(--cor-primaria);
+}
+
+.footer-content {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+footer .subtitulo-topo {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 0.3rem;
+    color: var(--cor-primaria);
+}
+
+footer p {
+    font-size: 0.85rem;
+    opacity: 0.85;
+    margin: 0;
+}
+
+.btn-editar-pequeno {
+    background-color: var(--cor-editar);
+    color: white;
+    border: none;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.75rem;
+}
+
+.btn-editar-pequeno:hover {
+    opacity: 0.9;
+}
+
+
+@media (max-width: 768px) {
+    .grid-principal {
+        grid-template-columns: 1fr;
+    }
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+    .header-img {
+        width: 80px;
+        height: 80px;
+    }
+}

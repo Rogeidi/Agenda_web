@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda Dominical - Moças</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <!-- Substitua logo1.png e logo2.png pelos nomes das suas imagens -->
+            <img src="Imagens/alegrarse_em_cristo.jpeg" alt="Logo Esquerda" class="header-img"
+                onerror="this.style.display='none'">
+            <div class="header-titles">
+                <span class="subtitulo-topo">Agenda</span>
+                <h1>DOMINICAL</h1>
+                <p>Organização das Moças &bull; A Igreja de Jesus Cristo dos Santos dos Últimos Dias</p>
+            </div>
+            <img src="Imagens/campinas_brazil_temple_lds.jpg" alt="Logo Direita" class="header-img"
+                onerror="this.style.display='none'">
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Seletor de Unidade -->
+        <section class="card unidade-box">
+            <label for="unidadeSelect"><strong>Selecione a Ala:</strong></label>
+            <select id="unidadeSelect">
+                <option value="Ala">Selecione</option>
+                <option value="unidade1">Americana 1</option>
+                <option value="unidade2">Americana 2</option>
+                <option value="unidade3">Carioba</option>
+                <option value="unidade4">Nova Odessa</option>
+                <option value="unidade5">Santa Barbara</option>
+            </select>
+        </section>
+
+                <!-- Bloco de Segurança / Senha da Unidade -->
+        <section id="boxLoginUnidade" class="card login-box" style="display: none;">
+            <h3>🔒 Acesso Privado da Unidade</h3>
+            <p style="font-size: 0.9rem; margin-top: 0.3rem;">Digite a senha desta unidade para visualizar e editar a agenda:</p>
+            <div class="form-row" style="max-width: 420px; margin-top: 0.8rem;">
+                <input type="password" id="senhaUnidadeInput" placeholder="Senha da unidade">
+                <button type="button" id="btnEntrarUnidade" class="btn-salvar" style="width: auto; padding: 0.6rem 1.4rem;">Entrar</button>
+            </div>
+            <p id="erroSenhaMsg" style="color: #c0392b; font-size: 0.85rem; margin-top: 0.5rem; display: none;">Senha incorreta. Tente novamente.</p>
+        </section>
+
+        <!-- Conteúdo Privado (Fica oculto até digitar a senha correta) -->
+        <div id="conteudoPrivado" style="display: none;">
+        
+
+            <!-- Grade Principal: Formulário à esquerda, Aniversariantes à direita -->
+            <div class="grid-principal">
+
+                <!-- Coluna 1: Formulário da Agenda -->
+                <section class="card folha-agenda">
+                    <div class="form-topo">
+                        <h2 id="formTitulo">Preencher Agenda</h2>
+                        <button type="button" id="btnCancelarEdicao" class="btn-cancelar" style="display: none;">Cancelar
+                            Edição</button>
+                    </div>
+
+                    <form id="agendaForm">
+                        <input type="hidden" id="editId" value="">
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="preside">Preside:</label>
+                                <input type="text" id="preside" placeholder="Nome de quem preside" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="dataDomingo">Data:</label>
+                                <input type="date" id="dataDomingo" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dirige">Dirige:</label>
+                            <input type="text" id="dirige" placeholder="Nome de quem dirige" required>
+                        </div>
+
+                        <!-- Bloco automático para o 4º Domingo -->
+                        <div id="boxTemaMocas" class="tema-mocas-box" style="display: none;">
+                            <div class="tema-header">
+                                <input type="checkbox" id="incluirTemaMocas" checked>
+                                <label for="incluirTemaMocas"><strong>4º Domingo: Incluir Tema das Moças</strong></label>
+                            </div>
+                            <div class="form-group" style="margin-top: 0.6rem; margin-bottom: 0.6rem;">
+                                <label for="jovemTema">Jovem designada para recitar o Tema:</label>
+                                <input type="text" id="jovemTema" placeholder="Nome da jovem">
+                            </div>
+                            <p class="texto-tema">
+                                "Sou uma filha amada de pais celestiais, com natureza divina e destino eterno. Como
+                                discípula de Jesus Cristo, esforço-me para tornar-me semelhante a Ele. Busco e ajo de acordo
+                                com a revelação pessoal e ministro a outras pessoas em Seu santo nome. Serei uma testemunha
+                                de Deus em todos os momentos e em todas as coisas e em todos os lugares. Ao me esforçar para
+                                qualificar-me para a exaltação, valorizo o dom do arrependimento e busco melhorar a cada
+                                dia. Com fé, fortalecerei meu lar e minha família, farei e guardarei convênios sagrados e
+                                receberei as ordenanças e bênçãos do templo sagrado."
+                            </p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="boasVindas">Boas-vindas e reconhecimentos:</label>
+                            <textarea id="boasVindas" rows="2"
+                                placeholder="Visitantes, novas moças, metas alcançadas..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="anuncios">Anúncios:</label>
+                            <textarea id="anuncios" rows="2"
+                                placeholder="Atividades da semana, mutual, templo..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="oracaoAbertura">Oração de abertura:</label>
+                            <input type="text" id="oracaoAbertura" placeholder="Nome da jovem" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="debatePor">Debate conduzido por:</label>
+                            <input type="text" id="debatePor" placeholder="Nome da jovem ou líder" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="oracaoFinal">Oração final:</label>
+                            <input type="text" id="oracaoFinal" placeholder="Nome da jovem" required>
+                        </div>
+
+                        <button type="submit" id="btnSalvar" class="btn-salvar">Salvar Agenda</button>
+                    </form>
+                </section>
+
+                <!-- Coluna 2: Aniversariantes do Mês -->
+                <aside class="card painel-aniversariantes">
+                    <h2>🎂 Aniversariantes</h2>
+                    <p class="info-expiracao">Salvo por 30 dias automaticamente</p>
+
+                    <form id="aniversarioForm">
+                        <div class="form-group">
+                            <label for="mesAniversario">Nome do Mês:</label>
+                            <input type="text" id="mesAniversario" placeholder="Ex: Dezembro" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="listaNomesAniversario">Nomes e Dias:</label>
+                            <textarea id="listaNomesAniversario" rows="6"
+                                placeholder="Ex:&#10;05 - Ana Clara&#10;14 - Beatriz&#10;22 - Sofia" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-salvar-secundario">Salvar Aniversariantes</button>
+                    </form>
+
+                    <div id="exibicaoAniversariantes" class="aniv-display" style="display: none;">
+                        <h3 id="tituloMesSalvo"></h3>
+                        <pre id="textoNomesSalvos"></pre>
+                        <div class="aniv-footer">
+                            <span id="diasRestantesAniv" class="dias-restantes"></span>
+                            <div style="display: flex; gap: 0.4rem;">
+                                <button type="button" id="btnEditarAniv" class="btn-editar-pequeno">Editar</button>
+                                <button type="button" id="btnLimparAniv" class="btn-excluir-pequeno">Apagar / Novo Mês</button>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Lista de Agendas Salvas -->
+            <section class="card">
+                <div class="lista-header">
+                    <h2>Agendas Salvas (Últimos 30 dias)</h2>
+                    <span class="aviso-auto">Exclusão automática após 30 dias</span>
+                </div>
+                <div id="listaAgendas"></div>
+            </section>
+        </div>
+    </main>
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2027 Agenda das Moças - Estaca Americana, SP.</p>
+            <p><small>Este site é uma iniciativa local e não é um site oficial de A Igreja de Jesus Cristo dos Santos dos
+                Últimos Dias.</small></p>
+            
+            <p>Criado por Rogeidi 🌻</p>
+
+        </div>
+        
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-compat.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
